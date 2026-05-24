@@ -1,0 +1,679 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#111;--ink2:#444;--ink3:#888;--line:#e8e8e8;--surface:#f7f7f5;--white:#fff;
+  --rose:#c97b6e;--rose-lt:#f5ebe8;--rose-dk:#7a3a31;
+  --gold:#b89a6a;--sage:#7a9e7e;
+  --fs-xs:.72rem;--fs-sm:.85rem;--fs-base:1rem;--fs-lg:1.15rem;--fs-xl:1.5rem;--fs-2xl:2.2rem;--fs-3xl:3.2rem;
+  --radius:10px;--radius-lg:18px;--radius-pill:50px;
+  --gap:2rem;--section-pad:5rem 4rem;
+  --trans:.22s ease;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--white);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+/* ── NAV ── */
+.g-nav{background:var(--white);border-bottom:1px solid var(--line);padding:.9rem 3rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.g-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;color:var(--ink);letter-spacing:.04em;text-decoration:none}
+.g-logo sup{font-size:.55rem;color:var(--rose);vertical-align:super;letter-spacing:.12em;font-family:'DM Sans',sans-serif;font-weight:500;text-transform:uppercase}
+.g-nav-links{display:flex;gap:2rem;list-style:none}
+.g-nav-links a{font-size:var(--fs-xs);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color var(--trans)}
+.g-nav-links a:hover{color:var(--ink)}
+.g-nav-right{display:flex;align-items:center;gap:.8rem}
+.g-btn-nav{font-size:var(--fs-xs);font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.3rem;border-radius:var(--radius-pill);background:var(--ink);color:var(--white);border:none;cursor:pointer;transition:background var(--trans)}
+.g-btn-nav:hover{background:var(--rose)}
+.g-icon-btn{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:var(--fs-sm);padding:.3rem;transition:color var(--trans)}
+.g-icon-btn:hover{color:var(--ink)}
+
+/* ── HERO ── */
+.g-hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh;align-items:center}
+.g-hero-left{padding:4rem 3rem 4rem 4rem;border-right:1px solid var(--line)}
+.g-eyebrow{font-size:var(--fs-xs);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.g-eyebrow-line{width:24px;height:1px;background:var(--rose)}
+.g-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,4.5vw,4.6rem);font-weight:400;line-height:1.08;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.2rem}
+.g-hero h1 em{font-style:italic;color:var(--rose)}
+.g-hero-sub{font-size:var(--fs-lg);color:var(--ink3);line-height:1.75;max-width:420px;margin-bottom:2rem;font-weight:300}
+.g-cta-row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.g-btn-primary{font-size:var(--fs-xs);font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.85rem 2rem;border-radius:var(--radius-pill);background:var(--ink);color:var(--white);border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background var(--trans)}
+.g-btn-primary:hover{background:var(--rose)}
+.g-btn-outline{font-size:var(--fs-xs);font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.82rem 1.8rem;border-radius:var(--radius-pill);background:transparent;color:var(--ink);border:1.5px solid var(--line);cursor:pointer;text-decoration:none;display:inline-block;transition:all var(--trans)}
+.g-btn-outline:hover{border-color:var(--ink);background:var(--surface)}
+.g-hero-stats{display:flex;gap:2rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid var(--line)}
+.g-stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:500;color:var(--ink);line-height:1}
+.g-stat-lbl{font-size:var(--fs-xs);color:var(--ink3);letter-spacing:.08em;margin-top:.2rem}
+
+/* Hero right: product mosaic */
+.g-hero-right{padding:3rem 4rem 3rem 3rem;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:var(--line);height:100%;min-height:88vh}
+.g-hero-cell{background:var(--white);display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem;position:relative;overflow:hidden;cursor:pointer;transition:background var(--trans)}
+.g-hero-cell:hover{background:var(--surface)}
+.g-hc-emoji{font-size:2.8rem;position:absolute;top:1.2rem;right:1.4rem;line-height:1}
+.g-hc-tag{font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:.3rem}
+.g-hc-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;color:var(--ink)}
+.g-hc-price{font-size:var(--fs-sm);color:var(--ink3);margin-top:.15rem}
+.g-hc-badge{display:inline-block;font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border-radius:3px;background:var(--rose-lt);color:var(--rose-dk);margin-bottom:.6rem}
+
+/* ── MARQUEE ── */
+.g-marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0;overflow:hidden;background:var(--surface)}
+.g-marquee-track{display:flex;gap:3rem;width:max-content;animation:marquee 28s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.g-marquee-item{font-size:var(--fs-xs);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;display:flex;align-items:center;gap:1.5rem}
+.g-dot{width:3px;height:3px;border-radius:50%;background:var(--rose);display:inline-block}
+
+/* ── TRUST BAR ── */
+.g-trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.g-trust-item{padding:1.5rem 1.8rem;display:flex;align-items:center;gap:.9rem;border-right:1px solid var(--line)}
+.g-trust-item:last-child{border-right:none}
+.g-trust-icon{width:36px;height:36px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.g-trust-title{font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
+.g-trust-sub{font-size:.72rem;color:var(--ink3);margin-top:.1rem}
+
+/* ── SECTIONS ── */
+.g-section{padding:var(--section-pad)}
+.g-section-label{font-size:var(--fs-xs);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.7rem}
+.g-section h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.8vw,2.8rem);font-weight:400;line-height:1.15;color:var(--ink)}
+.g-section h2 em{font-style:italic}
+.g-section-sub{font-size:var(--fs-sm);color:var(--ink3);line-height:1.75;max-width:500px;margin-top:.7rem}
+
+/* ── CATEGORIES ── */
+.g-cats{background:var(--surface);padding:4rem}
+.g-cats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);margin-top:2.5rem;border:1px solid var(--line)}
+.g-cat-cell{background:var(--white);padding:2rem 1.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;cursor:pointer;transition:background var(--trans);position:relative}
+.g-cat-cell:hover{background:var(--rose-lt)}
+.g-cat-icon{font-size:2rem;line-height:1}
+.g-cat-name{font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
+.g-cat-count{font-size:.68rem;color:var(--ink3);letter-spacing:.06em}
+.g-cat-arrow{font-size:.75rem;color:var(--rose);margin-top:.2rem;opacity:0;transition:opacity var(--trans)}
+.g-cat-cell:hover .g-cat-arrow{opacity:1}
+
+/* ── PRODUCTS ── */
+.g-products{padding:4rem}
+.g-products-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem}
+.g-link{font-size:var(--fs-xs);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.35rem;border-bottom:1px solid var(--ink);padding-bottom:1px;transition:color var(--trans)}
+.g-link:hover{color:var(--rose);border-color:var(--rose)}
+.g-filter-row{display:flex;gap:.4rem;margin-bottom:2rem;flex-wrap:wrap}
+.g-filter{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border-radius:var(--radius-pill);border:1px solid var(--line);background:transparent;color:var(--ink3);cursor:pointer;transition:all var(--trans)}
+.g-filter.on,.g-filter:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.g-products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.g-product-card{background:var(--white);cursor:pointer;transition:background var(--trans);position:relative}
+.g-product-card:hover{background:var(--surface)}
+.g-product-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border-bottom:1px solid var(--line);background:var(--surface);position:relative}
+.g-prod-badge{position:absolute;top:.7rem;left:.7rem;font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .5rem;border-radius:2px;background:var(--ink);color:var(--white)}
+.g-prod-badge.sale{background:var(--rose)}
+.g-product-body{padding:1.1rem}
+.g-prod-cat{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:.25rem}
+.g-prod-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:500;color:var(--ink);margin-bottom:.3rem}
+.g-prod-stars{font-size:.68rem;color:var(--gold);letter-spacing:1px;margin-bottom:.5rem}
+.g-prod-row{display:flex;align-items:center;justify-content:space-between}
+.g-prod-price{font-size:1rem;font-weight:500;color:var(--ink)}
+.g-prod-old{font-size:.8rem;color:var(--ink3);text-decoration:line-through;margin-left:.25rem}
+.g-add{width:30px;height:30px;border-radius:50%;background:var(--ink);border:none;color:var(--white);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--trans)}
+.g-add:hover{background:var(--rose)}
+
+/* ── SKIN QUIZ ── */
+.g-quiz{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.g-quiz-layout{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.g-quiz-info{padding:4rem;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.g-quiz-info h2{margin-bottom:.7rem}
+.g-quiz-info p{font-size:var(--fs-sm);color:var(--ink3);line-height:1.75;margin-bottom:2rem}
+.g-quiz-steps-list{display:flex;flex-direction:column;gap:.8rem}
+.g-qs-row{display:flex;align-items:flex-start;gap:.9rem}
+.g-qs-circle{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:500;color:var(--ink3);flex-shrink:0;transition:all var(--trans)}
+.g-qs-circle.done{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.g-qs-circle.active{background:var(--rose);color:var(--white);border-color:var(--rose)}
+.g-qs-text{font-size:var(--fs-sm);color:var(--ink2);padding-top:.2rem}
+.g-quiz-panel{padding:3rem 3.5rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+.g-progress-bar{height:2px;background:var(--line);border-radius:1px;margin-bottom:2.5rem;overflow:hidden}
+.g-progress-fill{height:100%;background:var(--rose);border-radius:1px;transition:width .4s ease}
+.g-quiz-q{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;color:var(--ink);margin-bottom:.4rem;line-height:1.3}
+.g-quiz-qsub{font-size:var(--fs-sm);color:var(--ink3);margin-bottom:1.8rem}
+.g-quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.8rem}
+.g-qopt{padding:.85rem 1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);color:var(--ink2);font-size:var(--fs-sm);cursor:pointer;text-align:left;transition:all var(--trans);display:flex;align-items:center;gap:.6rem;font-family:'DM Sans',system-ui,sans-serif}
+.g-qopt:hover{border-color:var(--ink);background:var(--surface)}
+.g-qopt.selected{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.g-quiz-icon{font-size:1.1rem;flex-shrink:0}
+.g-quiz-nav{display:flex;align-items:center;justify-content:space-between}
+.g-quiz-counter{font-size:var(--fs-xs);color:var(--ink3);letter-spacing:.08em}
+.g-quiz-next{font-size:var(--fs-xs);font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.7rem 1.8rem;border-radius:var(--radius-pill);background:var(--ink);color:var(--white);border:none;cursor:pointer;transition:background var(--trans);display:flex;align-items:center;gap:.5rem}
+.g-quiz-next:hover{background:var(--rose)}
+.g-quiz-next:disabled{opacity:.35;cursor:default;pointer-events:none}
+.g-quiz-result{display:none;flex-direction:column;gap:1rem}
+.g-quiz-result.show{display:flex}
+.g-result-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:var(--fs-xs);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-dk);background:var(--rose-lt);padding:.4rem .9rem;border-radius:var(--radius-pill);width:fit-content}
+.g-result-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1.2}
+.g-result-desc{font-size:var(--fs-sm);color:var(--ink3);line-height:1.75}
+.g-result-products{display:flex;flex-direction:column;gap:.5rem;margin-top:.3rem}
+.g-result-prod{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.g-result-prod-icon{font-size:1.3rem;flex-shrink:0}
+.g-result-prod-name{font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
+.g-result-prod-sub{font-size:.7rem;color:var(--ink3)}
+
+/* ── ETHOS ── */
+.g-ethos{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.g-ethos-left{padding:5rem 4rem;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.g-ethos-right{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.g-pillars{display:flex;flex-direction:column;gap:0;margin-top:2.5rem}
+.g-pillar{display:flex;align-items:flex-start;gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.g-pillar:first-child{border-top:1px solid var(--line)}
+.g-pillar-icon{width:40px;height:40px;border-radius:var(--radius);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.g-pillar-title{font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
+.g-pillar-desc{font-size:var(--fs-xs);color:var(--ink3);margin-top:.2rem;line-height:1.6}
+.g-big-stat{margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid var(--line)}
+.g-big-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:400;color:var(--ink);line-height:1}
+.g-big-label{font-size:var(--fs-sm);color:var(--ink3);margin-top:.3rem}
+.g-stats-row{display:flex;gap:2rem;margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid var(--line)}
+.g-mini-stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;color:var(--ink);line-height:1}
+.g-mini-stat-lbl{font-size:.7rem;color:var(--ink3);margin-top:.15rem}
+.g-cert-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.g-cert{font-size:.65rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .75rem;border-radius:var(--radius-pill);border:1px solid var(--line);color:var(--ink2)}
+
+/* ── REVIEWS ── */
+.g-reviews{background:var(--surface);padding:4rem;border-top:1px solid var(--line)}
+.g-reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem}
+.g-review{background:var(--white);padding:1.8rem}
+.g-review-stars{font-size:.75rem;color:var(--gold);letter-spacing:1px;margin-bottom:.9rem}
+.g-review-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1.02rem;color:var(--ink2);line-height:1.7;margin-bottom:1.1rem}
+.g-review-author{display:flex;align-items:center;gap:.7rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.g-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:500;color:var(--white);flex-shrink:0}
+.g-av-name{font-size:var(--fs-sm);font-weight:500;color:var(--ink)}
+.g-av-skin{font-size:.7rem;color:var(--ink3)}
+
+/* ── RITUAL ── */
+.g-ritual{padding:4rem;border-top:1px solid var(--line)}
+.g-ritual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem}
+.g-ritual-step{background:var(--white);padding:2rem 1.6rem}
+.g-rs-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:400;color:var(--line);line-height:1;margin-bottom:1rem}
+.g-rs-icon{font-size:1.6rem;margin-bottom:.8rem;display:block}
+.g-rs-title{font-size:var(--fs-sm);font-weight:500;color:var(--ink);margin-bottom:.4rem}
+.g-rs-desc{font-size:var(--fs-xs);color:var(--ink3);line-height:1.7}
+
+/* ── NEWSLETTER ── */
+.g-nl{background:var(--ink);padding:5rem 4rem;text-align:center;border-top:1px solid var(--line)}
+.g-nl-label{font-size:var(--fs-xs);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem}
+.g-nl h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:400;color:var(--white);line-height:1.1;margin-bottom:.7rem}
+.g-nl h2 em{font-style:italic;color:var(--rose)}
+.g-nl-sub{font-size:var(--fs-sm);color:rgba(255,255,255,.5);max-width:440px;margin:0 auto 2.2rem;line-height:1.75}
+.g-nl-form{display:flex;gap:.5rem;max-width:440px;margin:0 auto 1.2rem}
+.g-nl-input{flex:1;padding:.8rem 1.3rem;border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:var(--white);font-family:'DM Sans',system-ui,sans-serif;font-size:var(--fs-sm);outline:none;transition:border-color var(--trans)}
+.g-nl-input::placeholder{color:rgba(255,255,255,.35)}
+.g-nl-input:focus{border-color:rgba(255,255,255,.4)}
+.g-nl-btn{font-size:var(--fs-xs);font-weight:500;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:.8rem 1.6rem;border-radius:var(--radius-pill);background:var(--rose);color:var(--white);border:none;cursor:pointer;transition:opacity var(--trans)}
+.g-nl-btn:hover{opacity:.85}
+.g-nl-perks{display:flex;justify-content:center;gap:1.8rem;flex-wrap:wrap}
+.g-nl-perk{font-size:.72rem;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:.4rem}
+.g-perk-check{width:14px;height:14px;border-radius:50%;background:var(--sage);display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;color:var(--white);font-weight:700;flex-shrink:0}
+
+/* ── LEGAL ── */
+.g-legal{background:var(--surface);border-top:1px solid var(--line);padding:1.3rem 4rem;display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.g-legal-trust{display:flex;align-items:center;gap:.45rem;font-size:.7rem;color:var(--ink3)}
+.g-trust-dot{width:16px;height:16px;border-radius:50%;background:var(--sage);display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;color:var(--white);font-weight:700;flex-shrink:0}
+.g-legal-link{font-size:.7rem;color:var(--ink3);text-decoration:none;transition:color var(--trans)}
+.g-legal-link:hover{color:var(--ink)}
+.g-legal-sep{color:var(--line)}
+
+/* ── FOOTER ── */
+.g-footer{background:var(--ink);padding:3.5rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.06)}
+.g-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.g-f-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;color:var(--white);display:block;margin-bottom:.6rem}
+.g-f-tagline{font-size:.78rem;color:rgba(255,255,255,.35);line-height:1.7;max-width:200px;margin-bottom:1.2rem}
+.g-f-contact{font-size:.78rem;color:rgba(255,255,255,.35);line-height:2}
+.g-f-heading{font-size:.65rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1rem}
+.g-f-links{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.g-f-links a{font-size:.8rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color var(--trans)}
+.g-f-links a:hover{color:var(--white)}
+.g-footer-bottom{padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between}
+.g-f-copy{font-size:.72rem;color:rgba(255,255,255,.25)}
+.g-payment-row{display:flex;gap:.4rem}
+.g-payment{font-size:.58rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.22rem .55rem;border-radius:3px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.3)}
+
+/* ── CART DRAWER ── */
+.g-cart-wrap{position:relative}
+.g-cart-badge{position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:var(--rose);color:var(--white);font-size:.55rem;font-weight:500;display:flex;align-items:center;justify-content:center}
+
+/* ── UTIL ── */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+
+<h2 class="sr-only">Glowify — full clean beauty website with skin quiz, product shop, and brand sections</h2>
+
+<!-- NAV -->
+<nav class="g-nav">
+  <a href="#" class="g-logo">Glowify <sup>Beauty</sup></a>
+  <ul class="g-nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#quiz">Skin Quiz</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#ritual">Ritual</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="g-nav-right">
+    <button class="g-icon-btn">&#9906;</button>
+    <div class="g-cart-wrap">
+      <button class="g-icon-btn" onclick="toggleCart()">&#9788;</button>
+      <div class="g-cart-badge" id="cBadge">0</div>
+    </div>
+    <button class="g-btn-nav" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Take Quiz</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="g-hero" id="home">
+  <div class="g-hero-left">
+    <div class="g-eyebrow"><span class="g-eyebrow-line"></span>New — Spring Collection 2026</div>
+    <h1>Where Clean<br>Meets <em>Radiant.</em></h1>
+    <p class="g-hero-sub">Full-range luxury beauty for skin, makeup, body and hair — formulated with purpose, worn with confidence.</p>
+    <div class="g-cta-row">
+      <a href="#shop" class="g-btn-primary">Shop Now</a>
+      <a href="#quiz" class="g-btn-outline">Find Your Routine</a>
+    </div>
+    <div class="g-hero-stats">
+      <div><div class="g-stat-num">120K+</div><div class="g-stat-lbl">Customers</div></div>
+      <div><div class="g-stat-num">4.9&#9733;</div><div class="g-stat-lbl">Rating</div></div>
+      <div><div class="g-stat-num">200+</div><div class="g-stat-lbl">Products</div></div>
+      <div><div class="g-stat-num">100%</div><div class="g-stat-lbl">Clean</div></div>
+    </div>
+  </div>
+  <div class="g-hero-right">
+    <div class="g-hero-cell">
+      <span class="g-hc-emoji">&#127801;</span>
+      <div class="g-hc-badge">Best Seller</div>
+      <div class="g-hc-tag">Skincare</div>
+      <div class="g-hc-name">Rose Glow Serum</div>
+      <div class="g-hc-price">$48</div>
+    </div>
+    <div class="g-hero-cell">
+      <span class="g-hc-emoji">&#10024;</span>
+      <div class="g-hc-badge">New</div>
+      <div class="g-hc-tag">Makeup</div>
+      <div class="g-hc-name">Velvet Foundation</div>
+      <div class="g-hc-price">$52</div>
+    </div>
+    <div class="g-hero-cell">
+      <span class="g-hc-emoji">&#127807;</span>
+      <div class="g-hc-tag">Hair</div>
+      <div class="g-hc-name">Botanical Hair Oil</div>
+      <div class="g-hc-price">$38</div>
+    </div>
+    <div class="g-hero-cell">
+      <span class="g-hc-emoji">&#127774;</span>
+      <div class="g-hc-badge">Sale</div>
+      <div class="g-hc-tag">Body</div>
+      <div class="g-hc-name">Golden Body Butter</div>
+      <div class="g-hc-price">$34</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="g-marquee">
+  <div class="g-marquee-track" id="mq"></div>
+</div>
+
+<!-- TRUST -->
+<div class="g-trust">
+  <div class="g-trust-item">
+    <div class="g-trust-icon">&#128666;</div>
+    <div><div class="g-trust-title">Free Shipping</div><div class="g-trust-sub">Orders over $50 worldwide</div></div>
+  </div>
+  <div class="g-trust-item">
+    <div class="g-trust-icon">&#8617;</div>
+    <div><div class="g-trust-title">30-Day Returns</div><div class="g-trust-sub">No questions asked</div></div>
+  </div>
+  <div class="g-trust-item">
+    <div class="g-trust-icon">&#128274;</div>
+    <div><div class="g-trust-title">Secure Checkout</div><div class="g-trust-sub">SSL encrypted payments</div></div>
+  </div>
+  <div class="g-trust-item">
+    <div class="g-trust-icon">&#127807;</div>
+    <div><div class="g-trust-title">Cruelty-Free</div><div class="g-trust-sub">100% vegan &amp; certified</div></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="g-cats" id="shop">
+  <div class="g-section-label">Shop by Category</div>
+  <h2 class="g-section" style="padding:0;font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.8vw,2.8rem);font-weight:400;color:var(--ink)">Everything You <em>Need</em></h2>
+  <div class="g-cats-grid">
+    <div class="g-cat-cell"><span class="g-cat-icon">&#10024;</span><div class="g-cat-name">Skincare</div><div class="g-cat-count">62 products</div><div class="g-cat-arrow">&#8594;</div></div>
+    <div class="g-cat-cell"><span class="g-cat-icon">&#128132;</span><div class="g-cat-name">Makeup</div><div class="g-cat-count">48 products</div><div class="g-cat-arrow">&#8594;</div></div>
+    <div class="g-cat-cell"><span class="g-cat-icon">&#127774;</span><div class="g-cat-name">Body &amp; Glow</div><div class="g-cat-count">29 products</div><div class="g-cat-arrow">&#8594;</div></div>
+    <div class="g-cat-cell"><span class="g-cat-icon">&#127807;</span><div class="g-cat-name">Hair Care</div><div class="g-cat-count">31 products</div><div class="g-cat-arrow">&#8594;</div></div>
+    <div class="g-cat-cell"><span class="g-cat-icon">&#127873;</span><div class="g-cat-name">Gift Sets</div><div class="g-cat-count">14 sets</div><div class="g-cat-arrow">&#8594;</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="g-products">
+  <div class="g-products-header">
+    <div>
+      <div class="g-section-label">Bestsellers</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.2vw,2.2rem);font-weight:400;color:var(--ink)">Loved by <em style="font-style:italic">120,000+</em></h2>
+    </div>
+    <a href="#" class="g-link">View All &rarr;</a>
+  </div>
+  <div class="g-filter-row" id="filterRow">
+    <button class="g-filter on" onclick="filterP('all',this)">All</button>
+    <button class="g-filter" onclick="filterP('skin',this)">Skincare</button>
+    <button class="g-filter" onclick="filterP('makeup',this)">Makeup</button>
+    <button class="g-filter" onclick="filterP('body',this)">Body</button>
+    <button class="g-filter" onclick="filterP('hair',this)">Hair</button>
+    <button class="g-filter" onclick="filterP('eyes',this)">Eyes</button>
+  </div>
+  <div class="g-products-grid" id="prodGrid"></div>
+</div>
+
+<!-- SKIN QUIZ -->
+<section class="g-quiz" id="quiz">
+  <div class="g-quiz-layout">
+    <div class="g-quiz-info">
+      <div class="g-section-label">Personalised Skincare</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.5vw,2.5rem);font-weight:400;color:var(--ink);margin-bottom:.7rem">Find Your<br><em style="font-style:italic">Perfect Routine</em></h2>
+      <p>Answer 5 quick questions and we'll build your ideal Glowify routine — personalised to your exact skin type, concerns, and goals.</p>
+      <div class="g-quiz-steps-list" id="stepsList"></div>
+    </div>
+    <div class="g-quiz-panel" id="quizPanel">
+      <div class="g-progress-bar"><div class="g-progress-fill" id="pFill" style="width:0%"></div></div>
+      <div id="quizContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / ETHOS -->
+<section class="g-ethos" id="about">
+  <div class="g-ethos-left">
+    <div class="g-section-label">Our Philosophy</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.8vw,2.8rem);font-weight:400;color:var(--ink);margin-bottom:1rem">Beauty Born<br>from <em style="font-style:italic">Nature</em></h2>
+    <p style="font-size:var(--fs-sm);color:var(--ink3);line-height:1.8;max-width:440px">Glowify was founded on a single belief: luxury beauty and clean, conscious ingredients are not opposites — they are inseparable. Every formula starts with the finest botanical actives, and ends with results you can genuinely see.</p>
+    <div class="g-pillars">
+      <div class="g-pillar"><div class="g-pillar-icon">&#127807;</div><div><div class="g-pillar-title">Clean Formulas</div><div class="g-pillar-desc">No parabens, sulfates, phthalates or synthetic fragrance. Ever.</div></div></div>
+      <div class="g-pillar"><div class="g-pillar-icon">&#9851;</div><div><div class="g-pillar-title">Sustainable by Design</div><div class="g-pillar-desc">Eco-packaging, carbon-neutral shipping, B-Corp committed.</div></div></div>
+      <div class="g-pillar"><div class="g-pillar-icon">&#128156;</div><div><div class="g-pillar-title">Radically Inclusive</div><div class="g-pillar-desc">Formulated for all skin tones, types and ages — beauty without limits.</div></div></div>
+      <div class="g-pillar"><div class="g-pillar-icon">&#128301;</div><div><div class="g-pillar-title">Science-Backed</div><div class="g-pillar-desc">Every product dermatologist-tested and clinically proven.</div></div></div>
+    </div>
+  </div>
+  <div class="g-ethos-right">
+    <div class="g-big-stat"><div class="g-big-num">120,000+</div><div class="g-big-label">Customers trust Glowify daily</div></div>
+    <div class="g-stats-row">
+      <div><div class="g-mini-stat-num">4.9&#9733;</div><div class="g-mini-stat-lbl">Average Rating</div></div>
+      <div><div class="g-mini-stat-num">200+</div><div class="g-mini-stat-lbl">Clean Products</div></div>
+      <div><div class="g-mini-stat-num">8yr</div><div class="g-mini-stat-lbl">In Business</div></div>
+    </div>
+    <p style="font-size:var(--fs-sm);color:var(--ink3);line-height:1.8;margin-bottom:1.5rem">Winner of Allure Best Clean Beauty Brand 2024 &amp; 2025. Formulated in California, shipped worldwide.</p>
+    <div class="g-cert-row">
+      <span class="g-cert">Cruelty-Free</span>
+      <span class="g-cert">PETA Certified</span>
+      <span class="g-cert">Vegan</span>
+      <span class="g-cert">Dermatologist Tested</span>
+      <span class="g-cert">Non-GMO</span>
+      <span class="g-cert">Fragrance-Free Options</span>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL -->
+<section class="g-ritual" id="ritual">
+  <div class="g-section-label">The Glowify Method</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.5vw,2.5rem);font-weight:400;color:var(--ink)">Your Daily <em style="font-style:italic">Glow Ritual</em></h2>
+  <div class="g-ritual-grid">
+    <div class="g-ritual-step"><div class="g-rs-num">01</div><span class="g-rs-icon">&#128167;</span><div class="g-rs-title">Cleanse</div><p class="g-rs-desc">Begin with our gentle botanical cleanser. Removes impurities without stripping your skin's natural moisture barrier.</p></div>
+    <div class="g-ritual-step"><div class="g-rs-num">02</div><span class="g-rs-icon">&#127801;</span><div class="g-rs-title">Tone &amp; Prep</div><p class="g-rs-desc">Balance your skin's pH with our rose petal toner, prepping it to absorb the full benefits of what follows.</p></div>
+    <div class="g-ritual-step"><div class="g-rs-num">03</div><span class="g-rs-icon">&#10024;</span><div class="g-rs-title">Treat &amp; Glow</div><p class="g-rs-desc">Apply your targeted serum — brightening, hydrating or anti-aging. Press gently into skin with upward strokes.</p></div>
+    <div class="g-ritual-step"><div class="g-rs-num">04</div><span class="g-rs-icon">&#9728;</span><div class="g-rs-title">Protect &amp; Finish</div><p class="g-rs-desc">Seal everything with our lightweight SPF moisturiser. All-day glow protection. Your skin is ready to radiate.</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="g-reviews" id="reviews">
+  <div class="g-section-label">Real Results</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.5vw,2.5rem);font-weight:400;color:var(--ink)">Skin Stories That <em style="font-style:italic">Inspire</em></h2>
+  <div class="g-reviews-grid">
+    <div class="g-review">
+      <div class="g-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="g-review-text">"I've tried everything for my sensitive skin and nothing worked until Glowify. The Rose Glow Serum completely transformed my complexion — genuinely radiant for the first time in years."</p>
+      <div class="g-review-author"><div class="g-av" style="background:#c97b6e">AH</div><div><div class="g-av-name">Amina Hassan</div><div class="g-av-skin">Sensitive · Dry Skin</div></div></div>
+    </div>
+    <div class="g-review">
+      <div class="g-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="g-review-text">"As someone always skeptical of 'clean beauty,' Glowify completely changed my mind. The Velvet Foundation is genuinely the most beautiful finish I've ever worn — and it lasts all day."</p>
+      <div class="g-review-author"><div class="g-av" style="background:#9e6b72">SR</div><div><div class="g-av-name">Sophia Rivera</div><div class="g-av-skin">Combination · Oily Skin</div></div></div>
+    </div>
+    <div class="g-review">
+      <div class="g-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="g-review-text">"The Botanical Hair Oil is a miracle. I have 4c hair and finding products that actually work without stripping moisture is almost impossible. Glowify figured it out."</p>
+      <div class="g-review-author"><div class="g-av" style="background:#7a9e7e">LK</div><div><div class="g-av-name">Layla Kim</div><div class="g-av-skin">Normal · Mature Hair</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="g-nl" id="newsletter" id="contact">
+  <div class="g-nl-label">Join the Glow Club</div>
+  <h2>Get <em>15% Off</em><br>Your First Order</h2>
+  <p class="g-nl-sub">Early access to new launches, exclusive rituals, and members-only deals. No spam, ever.</p>
+  <div class="g-nl-form">
+    <input type="email" class="g-nl-input" placeholder="Your email address..." id="nlIn">
+    <button class="g-nl-btn" onclick="subscribeNL()">Unlock Offer</button>
+  </div>
+  <div class="g-nl-perks">
+    <div class="g-nl-perk"><span class="g-perk-check">&#10003;</span> Free welcome gift</div>
+    <div class="g-nl-perk"><span class="g-perk-check">&#10003;</span> Unsubscribe anytime</div>
+    <div class="g-nl-perk"><span class="g-perk-check">&#10003;</span> No spam, ever</div>
+    <div class="g-nl-perk"><span class="g-perk-check">&#10003;</span> GDPR compliant</div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<div class="g-legal">
+  <div class="g-legal-trust"><span class="g-trust-dot">&#128274;</span> SSL Secured &mdash; 256-bit encryption</div>
+  <div class="g-legal-trust"><span class="g-trust-dot">&#9673;</span> GDPR Compliant</div>
+  <span class="g-legal-sep">|</span>
+  <a href="#" class="g-legal-link">Privacy Policy</a>
+  <a href="#" class="g-legal-link">Terms &amp; Conditions</a>
+  <a href="#" class="g-legal-link">Return Policy</a>
+  <a href="#" class="g-legal-link">Cookie Policy</a>
+  <a href="#" class="g-legal-link">Accessibility Statement</a>
+  <a href="#" class="g-legal-link">Sitemap</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="g-footer" id="contact">
+  <div class="g-footer-grid">
+    <div>
+      <span class="g-f-logo">Glowify</span>
+      <p class="g-f-tagline">Clean, conscious beauty for every complexion. Crafted with intention, worn with confidence.</p>
+      <div class="g-f-contact">
+        hello@glowify.com<br>
+        +1 (800) 456-9870<br>
+        Mon–Fri, 9am–6pm PST
+      </div>
+    </div>
+    <div>
+      <div class="g-f-heading">Shop</div>
+      <ul class="g-f-links">
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Skincare</a></li>
+        <li><a href="#">Makeup</a></li>
+        <li><a href="#">Body &amp; Glow</a></li>
+        <li><a href="#">Hair Care</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="g-f-heading">Company</div>
+      <ul class="g-f-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Ingredients</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press &amp; Awards</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="g-f-heading">Help</div>
+      <ul class="g-f-links">
+        <li><a href="#">Skin Quiz</a></li>
+        <li><a href="#">Shade Finder</a></li>
+        <li><a href="#">Shipping &amp; Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Loyalty Program</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-footer-bottom">
+    <div class="g-f-copy">&copy; 2026 Glowify Beauty Inc. All rights reserved.</div>
+    <div class="g-payment-row">
+      <span class="g-payment">Visa</span>
+      <span class="g-payment">Mastercard</span>
+      <span class="g-payment">PayPal</span>
+      <span class="g-payment">Apple Pay</span>
+      <span class="g-payment">Klarna</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const PRODUCTS = [
+  {e:'&#127801;',cat:'skin',label:'Skincare',name:'Rose Glow Serum',price:48,old:null,stars:5,badge:'Best Seller',badgeCls:''},
+  {e:'&#10024;',cat:'makeup',label:'Makeup',name:'Velvet Foundation',price:52,old:null,stars:5,badge:'New',badgeCls:''},
+  {e:'&#127807;',cat:'hair',label:'Hair',name:'Botanical Hair Oil',price:38,old:null,stars:5,badge:null,badgeCls:''},
+  {e:'&#127774;',cat:'body',label:'Body',name:'Golden Body Butter',price:34,old:42,stars:5,badge:'Sale',badgeCls:'sale'},
+  {e:'&#128301;',cat:'skin',label:'Skincare',name:'Botanical Eye Lift',price:42,old:null,stars:4,badge:null,badgeCls:''},
+  {e:'&#127804;',cat:'makeup',label:'Makeup',name:'Cherry Blossom Blush',price:34,old:null,stars:5,badge:'New',badgeCls:''},
+  {e:'&#127752;',cat:'body',label:'Body',name:'Midnight Repair Oil',price:58,old:70,stars:5,badge:'Sale',badgeCls:'sale'},
+  {e:'&#128132;',cat:'makeup',label:'Makeup',name:'Silk Lip Gloss',price:28,old:null,stars:4,badge:null,badgeCls:''},
+];
+
+let cart=[];
+function renderCart(){document.getElementById('cBadge').textContent=cart.length}
+function toggleCart(){alert('Cart: '+cart.map(p=>p.name).join(', ')+(cart.length?'\n\nTotal: $'+cart.reduce((s,p)=>s+p.price,0):'(empty)'))}
+function addToCart(i){cart.push(PRODUCTS[i]);renderCart();const b=document.querySelectorAll('.g-add')[i];if(b){b.textContent='&#10003;';setTimeout(()=>{b.innerHTML='+'},1000)}}
+
+function renderProducts(f='all'){
+  const grid=document.getElementById('prodGrid');
+  const list=f==='all'?PRODUCTS:PRODUCTS.filter(p=>p.cat===f);
+  grid.innerHTML=list.map((p,i)=>`
+    <div class="g-product-card">
+      <div class="g-product-img" style="background:var(--surface)">
+        <span style="font-size:3.5rem">${p.e}</span>
+        ${p.badge?`<div class="g-prod-badge ${p.badgeCls}">${p.badge}</div>`:''}
+      </div>
+      <div class="g-product-body">
+        <div class="g-prod-cat">${p.label}</div>
+        <div class="g-prod-name">${p.name}</div>
+        <div class="g-prod-stars">${'&#9733;'.repeat(p.stars)}${p.stars<5?'&#9734;'.repeat(5-p.stars):''}</div>
+        <div class="g-prod-row">
+          <div><span class="g-prod-price">$${p.price}</span>${p.old?`<span class="g-prod-old">$${p.old}</span>`:''}</div>
+          <button class="g-add" onclick="addToCart(${PRODUCTS.indexOf(p)})">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterP(f,btn){
+  document.querySelectorAll('.g-filter').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderProducts(f);
+}
+
+const QUESTIONS=[
+  {q:'What is your skin type?',sub:'Choose the one that feels most like you.',opts:[{e:'&#128167;',t:'Dry',d:'Tight or flaky skin'},{e:'&#10024;',t:'Oily',d:'Shine by midday'},{e:'&#127751;',t:'Combination',d:'Oily T-zone, dry cheeks'},{e:'&#127801;',t:'Sensitive',d:'Easily irritated or red'}]},
+  {q:'What is your main skin concern?',sub:'Pick the one that bothers you most.',opts:[{e:'&#127774;',t:'Dullness',d:'Lack of radiance'},{e:'&#128167;',t:'Dehydration',d:'Always thirsty skin'},{e:'&#8987;',t:'Aging',d:'Fine lines & firmness'},{e:'&#127807;',t:'Breakouts',d:'Acne or congestion'}]},
+  {q:'How does your skin feel after cleansing?',sub:'This helps us find the right cleanser for you.',opts:[{e:'&#128483;',t:'Very tight',d:'Feels stripped'},{e:'&#128564;',t:'Comfortable',d:'Just clean'},{e:'&#127774;',t:'Still oily',d:'Not fully cleansed'},{e:'&#128164;',t:'Irritated',d:'Redness or tingling'}]},
+  {q:'What is your primary beauty goal?',sub:'Pick what matters most right now.',opts:[{e:'&#10024;',t:'Radiant glow',d:'Luminous, healthy skin'},{e:'&#128170;',t:'Firming',d:'Lift and structure'},{e:'&#128167;',t:'Hydration',d:'Plump and moisturised'},{e:'&#127807;',t:'Clear skin',d:'Smooth and blemish-free'}]},
+  {q:'What is your hair care priority?',sub:'Since you\'re shopping for hair too.',opts:[{e:'&#127807;',t:'Moisture',d:'Dry or brittle hair'},{e:'&#128070;',t:'Growth',d:'Thin or shedding hair'},{e:'&#10024;',t:'Shine',d:'Dull or lifeless hair'},{e:'&#128585;',t:'Scalp care',d:'Flaking or itchiness'}]},
+];
+
+const RESULTS={
+  dry:{title:'The Hydration Ritual',desc:'Your skin craves deep moisture and barrier repair. We\'ve curated a gentle, nourishing routine built around our bestselling hydrating actives.',prods:[{e:'&#127801;',n:'Rose Glow Serum',s:'Intense hydration booster'},{e:'&#127807;',n:'Barrier Repair Cream',s:'Locks in moisture all day'},{e:'&#128167;',n:'Hyaluronic Toner',s:'Preps skin for full absorption'}]},
+  oily:{title:'The Clarity Ritual',desc:'Your skin needs lightweight, pore-refining formulas that balance oil without over-drying. Here\'s your ideal starting routine.',prods:[{e:'&#10024;',n:'Pore Refining Serum',s:'Mattifies and balances'},{e:'&#127807;',n:'Niacinamide Moisturiser',s:'Oil-free and non-comedogenic'},{e:'&#128132;',n:'Setting Powder',s:'Stays matte all day'}]},
+  combination:{title:'The Balance Ritual',desc:'You need a routine that\'s hydrating where it\'s dry and mattifying where it\'s oily. This personalised set does both.',prods:[{e:'&#127774;',n:'Golden Hour Cream',s:'Zone-specific hydration'},{e:'&#127804;',n:'Balancing Toner',s:'Preps and refines pores'},{e:'&#10024;',n:'Velvet Foundation',s:'24hr balanced coverage'}]},
+  sensitive:{title:'The Calm Ritual',desc:'Your skin needs gentle, fragrance-free formulas with proven soothing actives. No harsh ingredients — ever.',prods:[{e:'&#127801;',n:'Calming Rose Serum',s:'Fragrance-free, dermatologist tested'},{e:'&#127807;',n:'Oat Repair Moisturiser',s:'Clinically proven for sensitivity'},{e:'&#128167;',n:'Gentle Cleansing Balm',s:'Removes makeup without stripping'}]},
+};
+
+let qStep=0,selected=null,skinType=null;
+
+function buildStepsList(){
+  const el=document.getElementById('stepsList');
+  el.innerHTML=QUESTIONS.map((q,i)=>`
+    <div class="g-qs-row" id="qs${i}">
+      <div class="g-qs-circle" id="qc${i}">${i+1}</div>
+      <div class="g-qs-text">${q.q}</div>
+    </div>`).join('');
+}
+
+function renderQuestion(){
+  if(qStep>=QUESTIONS.length){showResult();return}
+  const q=QUESTIONS[qStep];
+  selected=null;
+  document.getElementById('pFill').style.width=((qStep/QUESTIONS.length)*100)+'%';
+  for(let i=0;i<QUESTIONS.length;i++){
+    const c=document.getElementById('qc'+i);
+    if(c){c.className='g-qs-circle'+(i<qStep?' done':i===qStep?' active':'')}
+  }
+  document.getElementById('quizContent').innerHTML=`
+    <div class="g-quiz-q">${q.q}</div>
+    <div class="g-quiz-qsub">${q.sub}</div>
+    <div class="g-quiz-opts">${q.opts.map((o,i)=>`
+      <button class="g-qopt" onclick="selectOpt(this,${i},'${o.t.toLowerCase()}')">
+        <span class="g-quiz-icon">${o.e}</span>
+        <div><div style="font-weight:500;color:inherit">${o.t}</div><div style="font-size:.7rem;opacity:.65;margin-top:.1rem">${o.d}</div></div>
+      </button>`).join('')}
+    </div>
+    <div class="g-quiz-nav">
+      <span class="g-quiz-counter">${qStep+1} of ${QUESTIONS.length}</span>
+      <button class="g-quiz-next" id="nextBtn" onclick="nextQ()" disabled>
+        ${qStep<QUESTIONS.length-1?'Next Question':'See My Routine'} &#8594;
+      </button>
+    </div>`;
+}
+
+function selectOpt(el,i,val){
+  document.querySelectorAll('.g-qopt').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  selected=val;
+  if(qStep===0)skinType=val;
+  document.getElementById('nextBtn').disabled=false;
+}
+
+function nextQ(){if(selected===null)return;qStep++;renderQuestion()}
+
+function showResult(){
+  document.getElementById('pFill').style.width='100%';
+  for(let i=0;i<QUESTIONS.length;i++){const c=document.getElementById('qc'+i);if(c)c.className='g-qs-circle done'}
+  const r=RESULTS[skinType]||RESULTS.combination;
+  document.getElementById('quizContent').innerHTML=`
+    <div class="g-quiz-result show">
+      <div class="g-result-badge">&#10024; Your Routine is Ready</div>
+      <div class="g-result-title">${r.title}</div>
+      <p class="g-result-desc">${r.desc}</p>
+      <div class="g-result-products">${r.prods.map(p=>`
+        <div class="g-result-prod">
+          <span class="g-result-prod-icon">${p.e}</span>
+          <div><div class="g-result-prod-name">${p.n}</div><div class="g-result-prod-sub">${p.s}</div></div>
+        </div>`).join('')}
+      </div>
+      <button class="g-btn-primary" style="margin-top:1rem;width:100%;text-align:center" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop My Routine &#8594;</button>
+      <button style="font-size:var(--fs-xs);color:var(--ink3);background:none;border:none;cursor:pointer;margin-top:.5rem;text-align:center;width:100%" onclick="qStep=0;skinType=null;buildStepsList();renderQuestion()">Retake Quiz</button>
+    </div>`;
+}
+
+function subscribeNL(){
+  const btn=document.querySelector('.g-nl-btn');
+  btn.textContent='Subscribed!';
+  btn.style.background='var(--sage)';
+  setTimeout(()=>{btn.textContent='Unlock Offer';btn.style.background='';document.getElementById('nlIn').value=''},3000);
+}
+
+const mqItems=['Skincare','Makeup','Hair Care','Body & Glow','Gift Sets','Clean Beauty','Cruelty-Free','Vegan','120K+ Customers'];
+const mq=document.getElementById('mq');
+const mqHtml=mqItems.map(t=>`<div class="g-marquee-item">${t}<span class="g-dot"></span></div>`).join('');
+mq.innerHTML=mqHtml+mqHtml;
+
+buildStepsList();
+renderQuestion();
+renderProducts();
+</script>
